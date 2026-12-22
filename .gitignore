@@ -1,0 +1,27 @@
+# Build files
+build/
+cmake-build-*/
+
+# Executables
+*.exe
+*.dll
+*.o
+*.obj
+
+# Qt generated files
+moc_*
+ui_*
+qrc_*
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
