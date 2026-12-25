@@ -27,6 +27,7 @@ public:
     std::string getPrenom() const;
     std::string getLogin() const;
     Role getRole() const;
+    std::string getMotDePasse() const;
     void setRole(Role role);
     void setNom(const std::string &nom);
     void setPrenom(const std::string &prenom);

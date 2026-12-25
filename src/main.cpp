@@ -1,8 +1,10 @@
+
 #include <QApplication>
-#include <QLabel>
-#include <QSqlError>
+#include <QMessageBox>
 
 #include "database/BaseDeDonnees.h"
+#include "database/UtilisateurRepository.h"
+#include "ui/FenetreGestionUtilisateurs.h"
 
 int main(int argc, char *argv[])
 {
@@ -10,24 +12,18 @@ int main(int argc, char *argv[])
 
     BaseDeDonnees bd;
 
-    QLabel fenetre;
-
     if (!bd.ouvrir())
     {
-        fenetre.setText(
-            "Erreur de connexion SQLite : " +
-            bd.getConnexion().lastError().text());
-    }
-    else if (!bd.initialiserSchema())
-    {
-        fenetre.setText("Erreur lors de l'initialisation du schema !");
-    }
-    else
-    {
-        fenetre.setText("SQLite connectee et schema initialise avec succes !");
+        QMessageBox::critical(
+            nullptr,
+            "Erreur",
+            "Impossible de se connecter à la base de données.");
+        return 1;
     }
 
-    fenetre.resize(450, 200);
+    UtilisateurRepository repository(bd.getConnexion());
+
+    FenetreGestionUtilisateurs fenetre(repository);
     fenetre.show();
 
     return app.exec();
