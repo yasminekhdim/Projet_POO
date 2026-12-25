@@ -38,6 +38,10 @@ Role Utilisateur::getRole() const
 {
     return role;
 }
+std::string Utilisateur::getMotDePasse() const
+{
+    return motDePasse;
+}
 
 void Utilisateur::setNom(const std::string &nom)
 {
