@@ -15,7 +15,9 @@ public:
 
     virtual void arreter() = 0;
 
-    virtual void modifierParametres() = 0;
+    virtual void modifierParametres(
+    const std::string& nouveauNom,
+    const std::string& nouvelEmplacement) = 0;
 };
 
 #endif
