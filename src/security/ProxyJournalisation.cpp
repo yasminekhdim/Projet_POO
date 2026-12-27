@@ -74,11 +74,16 @@ void ProxyJournalisation::arreter()
     }
 }
 
-void ProxyJournalisation::modifierParametres()
+void ProxyJournalisation::modifierParametres(
+    const std::string &nouveauNom,
+    const std::string &nouvelEmplacement)
 {
     try
     {
-        equipement.modifierParametres();
+        equipement.modifierParametres(
+            nouveauNom,
+            nouvelEmplacement);
+
         enregistrerOperation("modifierParametres", "Autorise");
     }
     catch (...)

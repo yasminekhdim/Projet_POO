@@ -28,7 +28,9 @@ public:
     std::string consulterInformations() const override;
     void demarrer() override;
     void arreter() override;
-    void modifierParametres() override;
+    void modifierParametres(
+        const std::string &nouveauNom,
+        const std::string &nouvelEmplacement) override;
 };
 
 #endif

@@ -30,9 +30,14 @@ public:
         qDebug() << "Machine arretee !";
     }
 
-    void modifierParametres() override
+    void modifierParametres(
+        const std::string &nouveauNom,
+        const std::string &nouvelEmplacement) override
     {
-        qDebug() << "Parametres modifies !";
+        qDebug() << "Parametres modifies :"
+                 << QString::fromStdString(nouveauNom)
+                 << "-"
+                 << QString::fromStdString(nouvelEmplacement);
     }
 };
 
@@ -65,7 +70,7 @@ int main(int argc, char *argv[])
 
     qDebug() << "===== TEST PROXY JOURNALISATION =====";
 
-    // Test 1 : opération autorisée
+    // Test 1 : operation autorisee
     try
     {
         proxyJournal.demarrer();
@@ -75,17 +80,19 @@ int main(int argc, char *argv[])
         qDebug() << e.what();
     }
 
-    // Test 2 : opération refusée
+    // Test 2 : operation refusee
     try
     {
-        proxyJournal.modifierParametres();
+        proxyJournal.modifierParametres(
+            "Machine A",
+            "Atelier 1");
     }
     catch (const std::exception &e)
     {
         qDebug() << "Acces bloque :" << e.what();
     }
 
-    // Vérification du journal
+    // Verification du journal
     QSqlQuery query(bd.getConnexion());
 
     query.exec(
