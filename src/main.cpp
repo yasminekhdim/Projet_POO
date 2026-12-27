@@ -5,6 +5,8 @@
 #include "database/BaseDeDonnees.h"
 #include "database/UtilisateurRepository.h"
 #include "ui/FenetreGestionUtilisateurs.h"
+#include "ui/FenetreJournalAcces.h"
+#include "database/JournalAccesRepository.h"
 
 int main(int argc, char *argv[])
 {
@@ -22,9 +24,13 @@ int main(int argc, char *argv[])
     }
 
     UtilisateurRepository repository(bd.getConnexion());
+    JournalAccesRepository journalRepository(bd.getConnexion());
 
     FenetreGestionUtilisateurs fenetre(repository);
+    FenetreJournalAcces fenetreJournal(journalRepository);
+
     fenetre.show();
+    fenetreJournal.show();
 
     return app.exec();
 }
