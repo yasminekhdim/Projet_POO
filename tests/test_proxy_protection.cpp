@@ -22,9 +22,13 @@ public:
         std::cout << "Machine arretee !" << std::endl;
     }
 
-    void modifierParametres() override
+    void modifierParametres(
+        const std::string &nouveauNom,
+        const std::string &nouvelEmplacement) override
     {
-        std::cout << "Parametres modifies !" << std::endl;
+        std::cout << "Parametres modifies : "
+                  << nouveauNom << " - "
+                  << nouvelEmplacement << std::endl;
     }
 };
 
@@ -55,7 +59,9 @@ int main()
 
     try
     {
-        proxyOperateur.modifierParametres();
+        proxyOperateur.modifierParametres(
+            "Machine A",
+            "Atelier 1");
     }
     catch (const std::exception &e)
     {
@@ -91,7 +97,9 @@ int main()
 
     try
     {
-        proxyAdmin.modifierParametres();
+        proxyAdmin.modifierParametres(
+            "Machine A",
+            "Atelier 1");
     }
     catch (const std::exception &e)
     {

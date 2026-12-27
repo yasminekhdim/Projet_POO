@@ -42,8 +42,13 @@ void ProxyProtection::arreter()
     equipement.arreter();
 }
 
-void ProxyProtection::modifierParametres()
+void ProxyProtection::modifierParametres(
+    const std::string &nouveauNom,
+    const std::string &nouvelEmplacement)
 {
     verifierAcces("modifierParametres");
-    equipement.modifierParametres();
+
+    equipement.modifierParametres(
+        nouveauNom,
+        nouvelEmplacement);
 }
