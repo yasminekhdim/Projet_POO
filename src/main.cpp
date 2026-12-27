@@ -6,9 +6,11 @@
 #include "database/UtilisateurRepository.h"
 #include "database/EquipementRepository.h"
 #include "database/HistoriqueRepository.h"
+#include "database/JournalAccesRepository.h"
 
 #include "ui/FenetreGestionUtilisateurs.h"
 #include "ui/FenetreGestionEquipements.h"
+#include "ui/FenetreJournalAcces.h"
 
 int main(int argc, char *argv[])
 {
@@ -22,8 +24,7 @@ int main(int argc, char *argv[])
         QMessageBox::critical(
             nullptr,
             "Erreur",
-            "Impossible de se connecter a la base de donnees."
-        );
+            "Impossible de se connecter a la base de donnees.");
 
         return 1;
     }
@@ -34,38 +35,39 @@ int main(int argc, char *argv[])
         QMessageBox::critical(
             nullptr,
             "Erreur",
-            "Impossible d'initialiser la base de donnees."
-        );
+            "Impossible d'initialiser la base de donnees.");
 
         return 1;
     }
 
     // 3. Creer les repositories
     UtilisateurRepository repositoryUtilisateurs(
-        bd.getConnexion()
-    );
+        bd.getConnexion());
 
     EquipementRepository repositoryEquipements(
-        bd.getConnexion()
-    );
+        bd.getConnexion());
 
     HistoriqueRepository repositoryHistorique(
-        bd.getConnexion()
-    );
+        bd.getConnexion());
+
+    JournalAccesRepository journalRepository(
+        bd.getConnexion());
 
     // 4. Creer les fenetres
     FenetreGestionUtilisateurs fenetreUtilisateurs(
-        repositoryUtilisateurs
-    );
+        repositoryUtilisateurs);
 
     FenetreGestionEquipements fenetreEquipements(
         repositoryEquipements,
-        repositoryHistorique
-    );
+        repositoryHistorique);
 
-    // 5. Afficher les deux fenetres
+    FenetreJournalAcces fenetreJournal(
+        journalRepository);
+
+    // 5. Afficher les trois fenetres
     fenetreUtilisateurs.show();
     fenetreEquipements.show();
+    fenetreJournal.show();
 
     return app.exec();
 }
